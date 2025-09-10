@@ -1,103 +1,195 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import React from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { FaFileMedical, FaTooth, FaCog, FaStar, FaThumbsUp, FaThumbsDown } from 'react-icons/fa';
+import Navbar from '../components/Navbar'
+import Footer from '../components/Footer';
+
+const LandingPage: React.FC = () => {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
+    <div className="min-h-screen bg-white">
+      <Navbar />
+
+      {/* Hero Section */}
+      <section className="relative h-[600px] overflow-hidden">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
+          src="/assets/images/hero-image.png"
+          alt="Mobile podiatry care"
+          fill
+          className="object-cover"
           priority
         />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+        <div className="absolute inset-0 bg-opacity-40"></div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+          <div className="text-white max-w-2xl">
+            <h2 className="text-5xl md:text-6xl font-bold leading-tight mb-6">
+              Expert Foot Care in the Comfort of Your Home
+            </h2>
+            <p className="text-xl mb-8 leading-relaxed">
+              Our mobile podiatry clinic brings professional foot care directly to you. Experienced podiatrists, personalized treatment plans, and convenient scheduling.
+            </p>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+      {/* Services Section */}
+      <section id="services" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold text-gray-900 mb-16 text-center">Our Services</h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="bg-white border border-gray-200 rounded-lg p-8 hover:shadow-lg transition-shadow">
+              <div className="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mb-6">
+                <FaFileMedical className="h-8 w-8 text-teal-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">Diabetic Foot Care</h3>
+              <p className="text-gray-600 text-lg leading-relaxed">
+                Comprehensive care for diabetic patients, including regular check-ups and wound management.
+              </p>
+            </div>
+
+            <div className="bg-white border border-gray-200 rounded-lg p-8 hover:shadow-lg transition-shadow">
+              <div className="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mb-6">
+                <FaTooth className="h-8 w-8 text-teal-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">Ingrown Toenail Treatment</h3>
+              <p className="text-gray-600 text-lg leading-relaxed">
+                Effective treatment for ingrown toenails, providing relief and preventing recurrence.
+              </p>
+            </div>
+
+            <div className="bg-white border border-gray-200 rounded-lg p-8 hover:shadow-lg transition-shadow">
+              <div className="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mb-6">
+                <FaCog className="h-8 w-8 text-teal-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">General Foot Health</h3>
+              <p className="text-gray-600 text-lg leading-relaxed">
+                Addressing a wide range of foot conditions, from heel pain to fungal infections.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Meet Dr. Maryam Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold text-gray-900 mb-16">Meet Dr. Maryam</h2>
+          
+          <div className="flex flex-col md:flex-row items-center gap-12">
+            <div className="md:w-1/3">
+              <Image
+                src="/assets/doctor-profile.jpg"
+                alt="Dr. Maryam Opakunle"
+                width={300}
+                height={400}
+                className="rounded-2xl object-cover"
+              />
+            </div>
+            
+            <div className="md:w-2/3">
+              <h3 className="text-3xl font-bold text-gray-900 mb-2">Dr. Maryam Opakunle, DPM</h3>
+              <p className="text-xl text-teal-600 mb-6">Board-Certified Podiatrist</p>
+              <p className="text-lg text-gray-600 leading-relaxed">
+                Dr. Maryam is a highly skilled podiatrist with over 15 years of experience. She is dedicated to providing compassionate and effective care, ensuring optimal foot health for her patients. Her expertise includes diabetic foot care, sports injuries, and general podiatric medicine.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold text-gray-900 mb-16 text-center">Testimonials</h2>
+          
+          <div className="space-y-12">
+            {/* Testimonial 1 */}
+            <div className="flex items-start gap-4">
+              <Image
+                src="/assets/testimonial-1.jpg"
+                alt="Sarah Thompson"
+                width={60}
+                height={60}
+                className="rounded-full object-cover"
+              />
+              <div className="flex-1">
+                <div className="flex items-center gap-3 mb-2">
+                  <h4 className="text-lg font-semibold text-gray-900">Sarah Thompson</h4>
+                  <span className="text-gray-500">2 months ago</span>
+                </div>
+                <div className="flex items-center mb-3">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <FaStar key={star} className="h-5 w-5 text-yellow-400" />
+                  ))}
+                </div>
+                <p className="text-gray-700 text-lg leading-relaxed mb-4">
+                  Dr. Carter provided exceptional care for my diabetic foot condition. Her expertise and personalized approach made a significant difference in my health.
+                </p>
+                <div className="flex items-center gap-4 text-gray-500">
+                  <button className="flex items-center gap-1 hover:text-gray-700">
+                    <FaThumbsUp className="h-4 w-4" />
+                    <span>2</span>
+                  </button>
+                  <button className="flex items-center gap-1 hover:text-gray-700">
+                    <FaThumbsDown className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Testimonial 2 */}
+            <div className="flex items-start gap-4">
+              <Image
+                src="/assets/testimonial-2.jpg"
+                alt="Mark Davis"
+                width={60}
+                height={60}
+                className="rounded-full object-cover"
+              />
+              <div className="flex-1">
+                <div className="flex items-center gap-3 mb-2">
+                  <h4 className="text-lg font-semibold text-gray-900">Mark Davis</h4>
+                  <span className="text-gray-500">4 months ago</span>
+                </div>
+                <div className="flex items-center mb-3">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <FaStar key={star} className="h-5 w-5 text-yellow-400" />
+                  ))}
+                </div>
+                <p className="text-gray-700 text-lg leading-relaxed mb-4">
+                  I highly recommend Dr. Carter for ingrown toenail treatment. The procedure was painless, and the results were excellent.
+                </p>
+                <div className="flex items-center gap-4 text-gray-500">
+                  <button className="flex items-center gap-1 hover:text-gray-700">
+                    <FaThumbsUp className="h-4 w-4" />
+                    <span>3</span>
+                  </button>
+                  <button className="flex items-center gap-1 hover:text-gray-700">
+                    <FaThumbsDown className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-4xl font-bold text-gray-900 mb-8">Schedule Your Appointment Today</h2>
+          <button className="bg-teal-600 text-white px-8 py-4 rounded-lg text-xl font-medium hover:bg-teal-700">
+            Book Now
+          </button>
+        </div>
+      </section>
+
+      <Footer />
     </div>
   );
-}
+};
+
+export default LandingPage;
