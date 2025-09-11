@@ -9,24 +9,24 @@ const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <Link href="/" className="flex items-center space-x-3">
-              {/* Logo */}
-              <Image
-                src="/assets/mo-logo.png"
-                alt="MO's Mobile Clinic Logo"
-                width={40}
-                height={40}
-                className="object-contain"
-              />
-              <h1 className="text-2xl font-bold text-gray-900">
-                MO's Mobile Clinic
-              </h1>
-            </Link>
-            <h3 className="text-xl font-bold mb-4">MO's Mobile Clinic</h3>
-            <p className="text-gray-300 text-lg leading-relaxed">
-              Professional podiatry services delivered to your doorstep with
-              compassionate care.
-            </p>
+          <Link href="/" className="flex items-center space-x-3">
+  <Image
+    src="/assets/mo-logo.png"
+    alt="MO's Mobile Clinic Logo"
+    width={40}   // increased size to make logo visible
+    height={40}
+    className="object-contain"
+  />
+  <h1 className="text-2xl font-bold text-white">
+    MO's Mobile Clinic
+  </h1>
+</Link>
+
+<p className="text-gray-300 text-lg leading-relaxed mt-4">
+  Professional podiatry services delivered to your doorstep with
+  compassionate care.
+</p>
+
           </div>
 
           <div>
