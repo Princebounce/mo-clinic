@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import React from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
 
 const Header: React.FC = () => {
   return (
@@ -18,26 +18,40 @@ const Header: React.FC = () => {
               height={40}
               className="object-contain"
             />
-            <h1 className="text-2xl font-bold text-gray-900">MO's Mobile Clinic</h1>
+            <h1 className="text-2xl font-bold text-gray-900">
+              MO's Mobile Clinic
+            </h1>
           </Link>
-          
+
           <nav className="hidden md:block">
             <div className="flex items-center space-x-8">
-              <Link href="/" className="text-gray-700 hover:text-teal-600 text-lg font-medium">
+              <Link
+                href="/"
+                className="text-gray-700 hover:text-teal-600 text-lg font-medium"
+              >
                 Home
               </Link>
-              <Link href="/services" className="text-gray-700 hover:text-teal-600 text-lg font-medium">
+              <Link
+                href="/services"
+                className="text-gray-700 hover:text-teal-600 text-lg font-medium"
+              >
                 Services
               </Link>
-              <Link href="/about" className="text-gray-700 hover:text-teal-600 text-lg font-medium">
+              <Link
+                href="/about"
+                className="text-gray-700 hover:text-teal-600 text-lg font-medium"
+              >
                 About Us
               </Link>
-              <Link href="/contact" className="text-gray-700 hover:text-teal-600 text-lg font-medium">
+              <Link
+                href="/contact"
+                className="text-gray-700 hover:text-teal-600 text-lg font-medium"
+              >
                 Contact
               </Link>
             </div>
           </nav>
-          
+
           <button className="bg-teal-500 text-white px-6 py-2 rounded-lg text-lg font-medium hover:bg-teal-600">
             Book Appointment
           </button>

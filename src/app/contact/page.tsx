@@ -1,30 +1,34 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Clock } from 'lucide-react';
-import Navbar from '../../components/Navbar';
-import Footer from '../../components/Footer';
+import React, { useState } from "react";
+import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import Navbar from "../../components/Navbar";
+import Footer from "../../components/Footer";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
-    name: '',
-    contact: '',
-    reason: '',
-    preferredTimes: ''
+    name: "",
+    contact: "",
+    reason: "",
+    preferredTimes: "",
   });
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
+  ) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // Handle form submission here
-    console.log('Form submitted:', formData);
+    console.log("Form submitted:", formData);
   };
 
   return (
@@ -36,7 +40,8 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-5xl font-bold text-gray-900 mb-6">Contact Us</h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Ready to take the first step towards better foot health? Get in touch with us today.
+            Ready to take the first step towards better foot health? Get in
+            touch with us today.
           </p>
         </div>
       </section>
@@ -45,18 +50,23 @@ export default function ContactPage() {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            
             {/* Booking Form */}
             <div className="bg-white">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Book an Appointment</h2>
+              <h2 className="text-3xl font-bold text-gray-900 mb-6">
+                Book an Appointment
+              </h2>
               <p className="text-gray-600 mb-8 text-lg">
-                Please fill out the form below to request an appointment. We will contact you to confirm your booking.
+                Please fill out the form below to request an appointment. We
+                will contact you to confirm your booking.
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Name Field */}
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-900 mb-2">
+                  <label
+                    htmlFor="name"
+                    className="block text-sm font-medium text-gray-900 mb-2"
+                  >
                     Name
                   </label>
                   <input
@@ -73,7 +83,10 @@ export default function ContactPage() {
 
                 {/* Contact Information Field */}
                 <div>
-                  <label htmlFor="contact" className="block text-sm font-medium text-gray-900 mb-2">
+                  <label
+                    htmlFor="contact"
+                    className="block text-sm font-medium text-gray-900 mb-2"
+                  >
                     Contact Information
                   </label>
                   <input
@@ -90,7 +103,10 @@ export default function ContactPage() {
 
                 {/* Reason for Visit */}
                 <div>
-                  <label htmlFor="reason" className="block text-sm font-medium text-gray-900 mb-2">
+                  <label
+                    htmlFor="reason"
+                    className="block text-sm font-medium text-gray-900 mb-2"
+                  >
                     Reason for Visit
                   </label>
                   <select
@@ -102,15 +118,29 @@ export default function ContactPage() {
                     required
                   >
                     <option value="">Select</option>
-                    <option value="diabetic-foot-care">Diabetic Foot Care</option>
-                    <option value="ingrown-toenail">Ingrown Toenail Treatment</option>
-                    <option value="general-foot-health">General Foot Health</option>
+                    <option value="diabetic-foot-care">
+                      Diabetic Foot Care
+                    </option>
+                    <option value="ingrown-toenail">
+                      Ingrown Toenail Treatment
+                    </option>
+                    <option value="general-foot-health">
+                      General Foot Health
+                    </option>
                     <option value="nail-care">Nail Care</option>
-                    <option value="corn-callus-removal">Corn & Callus Removal</option>
-                    <option value="orthotics-insoles">Orthotics & Insoles</option>
+                    <option value="corn-callus-removal">
+                      Corn & Callus Removal
+                    </option>
+                    <option value="orthotics-insoles">
+                      Orthotics & Insoles
+                    </option>
                     <option value="wart-removal">Wart Removal</option>
-                    <option value="sports-injury">Sports Injury Assessment</option>
-                    <option value="gait-analysis">Running & Gait Analysis</option>
+                    <option value="sports-injury">
+                      Sports Injury Assessment
+                    </option>
+                    <option value="gait-analysis">
+                      Running & Gait Analysis
+                    </option>
                     <option value="footwear-advice">Footwear Advice</option>
                     <option value="other">Other</option>
                   </select>
@@ -118,7 +148,10 @@ export default function ContactPage() {
 
                 {/* Preferred Appointment Times */}
                 <div>
-                  <label htmlFor="preferredTimes" className="block text-sm font-medium text-gray-900 mb-2">
+                  <label
+                    htmlFor="preferredTimes"
+                    className="block text-sm font-medium text-gray-900 mb-2"
+                  >
                     Preferred Appointment Times
                   </label>
                   <textarea
@@ -135,7 +168,7 @@ export default function ContactPage() {
                 {/* Submit Button */}
                 <button
                   type="submit"
-                  className="w-full bg-blue-500 text-white py-4 px-6 rounded-lg text-lg font-medium hover:bg-blue-600 transition-colors"
+                  className="w-full bg-teal-500 text-white py-4 px-6 rounded-lg text-lg font-medium hover:bg-teal-600 transition-colors"
                 >
                   Submit Request
                 </button>
@@ -144,40 +177,58 @@ export default function ContactPage() {
 
             {/* Contact Information */}
             <div className="bg-gray-50 rounded-2xl p-10">
-              <h3 className="text-2xl font-bold text-gray-900 mb-8">Contact Information</h3>
-              
+              <h3 className="text-2xl font-bold text-gray-900 mb-8">
+                Contact Information
+              </h3>
+
               <div className="space-y-8">
                 <div className="flex items-start">
                   <Phone className="h-6 w-6 text-teal-600 mr-4 mt-1" />
                   <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-1">Phone</h4>
+                    <h4 className="text-lg font-semibold text-gray-900 mb-1">
+                      Phone
+                    </h4>
                     <p className="text-gray-700 text-lg">(555) 123-4567</p>
-                    <p className="text-gray-600">Call us during business hours</p>
+                    <p className="text-gray-600">
+                      Call us during business hours
+                    </p>
                   </div>
                 </div>
 
                 <div className="flex items-start">
                   <Mail className="h-6 w-6 text-teal-600 mr-4 mt-1" />
                   <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-1">Email</h4>
-                    <p className="text-gray-700 text-lg">support@footcareclinic.com</p>
-                    <p className="text-gray-600">We'll respond within 24 hours</p>
+                    <h4 className="text-lg font-semibold text-gray-900 mb-1">
+                      Email
+                    </h4>
+                    <p className="text-gray-700 text-lg">
+                      support@footcareclinic.com
+                    </p>
+                    <p className="text-gray-600">
+                      We'll respond within 24 hours
+                    </p>
                   </div>
                 </div>
 
                 <div className="flex items-start">
                   <MapPin className="h-6 w-6 text-teal-600 mr-4 mt-1" />
                   <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-1">Service Area</h4>
+                    <h4 className="text-lg font-semibold text-gray-900 mb-1">
+                      Service Area
+                    </h4>
                     <p className="text-gray-700 text-lg">Greater Metro Area</p>
-                    <p className="text-gray-600">Mobile clinic serving your location</p>
+                    <p className="text-gray-600">
+                      Mobile clinic serving your location
+                    </p>
                   </div>
                 </div>
 
                 <div className="flex items-start">
                   <Clock className="h-6 w-6 text-teal-600 mr-4 mt-1" />
                   <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-1">Hours</h4>
+                    <h4 className="text-lg font-semibold text-gray-900 mb-1">
+                      Hours
+                    </h4>
                     <div className="text-gray-700 text-lg space-y-1">
                       <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
                       <p>Saturday: 9:00 AM - 3:00 PM</p>
@@ -189,9 +240,12 @@ export default function ContactPage() {
 
               {/* Emergency Notice */}
               <div className="mt-10 p-6 bg-red-50 rounded-lg border border-red-200">
-                <h4 className="text-lg font-semibold text-red-800 mb-2">Emergency Care</h4>
+                <h4 className="text-lg font-semibold text-red-800 mb-2">
+                  Emergency Care
+                </h4>
                 <p className="text-red-700">
-                  For urgent foot care needs outside business hours, please visit your nearest emergency room or urgent care center.
+                  For urgent foot care needs outside business hours, please
+                  visit your nearest emergency room or urgent care center.
                 </p>
               </div>
             </div>
